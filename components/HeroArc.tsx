@@ -9,7 +9,7 @@ import * as THREE from "three";
  * Replace this with your own arc asset/geometry if you provide one.
  */
 export function HeroArc() {
-  const lineRef = useRef<THREE.Line>(null);
+  const materialRef = useRef<THREE.LineBasicMaterial>(null);
 
   const { positions, glowPositions } = useMemo(() => {
     const curve = new THREE.QuadraticBezierCurve3(
@@ -23,8 +23,8 @@ export function HeroArc() {
   }, []);
 
   useFrame((state) => {
-    if (lineRef.current?.material && "opacity" in lineRef.current.material) {
-      (lineRef.current.material as THREE.LineBasicMaterial).opacity =
+    if (materialRef.current) {
+      materialRef.current.opacity =
         0.85 + Math.sin(state.clock.elapsedTime * 0.5) * 0.15;
     }
   });
@@ -32,7 +32,7 @@ export function HeroArc() {
   return (
     <group position={[0, 0.2, 0]} scale={[1.2, 1.2, 1]}>
       {/* Glow layer */}
-      <line ref={lineRef}>
+      <line>
         <bufferGeometry>
           <bufferAttribute
             attach="attributes-position"
@@ -42,6 +42,7 @@ export function HeroArc() {
           />
         </bufferGeometry>
         <lineBasicMaterial
+          ref={materialRef}
           color="#f97316"
           transparent
           opacity={0.9}

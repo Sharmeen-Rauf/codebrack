@@ -17,6 +17,9 @@
   /* Background */
   --bg-base: #050508;
   --bg-nav: #0a0a0a;
+  /* Translucent navbar / pills (frosted glass) */
+  --bg-nav-translucent: rgba(18, 18, 18, 0.75);
+  --bg-pill-translucent: rgba(24, 24, 24, 0.7);
   --bg-btn: rgba(20, 20, 20, 0.95);
 
   /* Hero gradient (no video) */
@@ -54,7 +57,9 @@
 }
 .nav-pill-outline-inner {
   border-radius: 9999px;
-  background: var(--bg-nav);
+  background: var(--bg-pill-translucent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   padding: 0.5rem 1.25rem;
 }
 .nav-pill-outline:hover {

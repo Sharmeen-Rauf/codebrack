@@ -9,10 +9,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bemhex: {
-          orange: "#f97316",
-          "orange-glow": "rgba(249, 115, 22, 0.5)",
+        brand: {
+          DEFAULT: "#f97316",
+          dark: "#ea580c",
+          red: "#c2410c",
         },
+        "bg-nav": "#0a0a0a",
+        "bg-base": "#050508",
+      },
+      boxShadow: {
+        "accent": "0 0 20px rgba(249, 115, 22, 0.4)",
+        "accent-lg": "0 0 28px rgba(249, 115, 22, 0.5)",
+        "underline-glow": "0 0 14px rgba(249, 115, 22, 0.55)",
+      },
+      transitionDuration: {
+        btn: "250ms",
       },
     },
   },

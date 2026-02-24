@@ -2,11 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ========== DESIGN TOKENS (from screenshot) ========== */
 :root {
-  --orange: #f97316;
-  --orange-glow: rgba(249, 115, 22, 0.6);
-  --black: #000000;
-  --white: #ffffff;
+  /* Primary brand */
+  --brand: #f97316;
+  --brand-dark: #ea580c;
+  --brand-red: #c2410c;
+
+  /* Accent glow */
+  --accent: #f97316;
+  --accent-glow: rgba(249, 115, 22, 0.55);
+  --accent-glow-strong: rgba(249, 115, 22, 0.45);
+
+  /* Background */
+  --bg-base: #050508;
+  --bg-nav: #0a0a0a;
+  --bg-btn: rgba(20, 20, 20, 0.95);
+
+  /* Hero gradient (no video) */
+  --gradient-hero-center: rgba(180, 50, 30, 0.12);
+  --gradient-hero-mid: rgba(249, 115, 22, 0.06);
+  --gradient-hero-end: transparent;
+
+  /* Button */
+  --btn-hover-bg: rgba(249, 115, 22, 0.12);
+  --btn-glow: 0 0 20px rgba(249, 115, 22, 0.4);
+  --btn-glow-hover: 0 0 28px rgba(249, 115, 22, 0.5);
+  --transition-btn: color 0.2s ease, background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+
+  /* Typography */
+  --text-heading: #ffffff;
+  --text-sub: rgba(255, 255, 255, 0.96);
+  --text-body: rgba(255, 255, 255, 0.82);
+  --text-nav: rgba(255, 255, 255, 0.88);
 }
 
 * {
@@ -19,8 +47,8 @@ html,
 body {
   max-width: 100vw;
   overflow-x: hidden;
-  background: var(--black);
-  color: var(--white);
+  background: var(--bg-base);
+  color: var(--text-heading);
 }
 
 body {
@@ -33,7 +61,7 @@ a {
   text-decoration: none;
 }
 
-/* Video background cover */
+/* ========== Video background ========== */
 .video-backdrop {
   position: absolute;
   inset: 0;
@@ -50,8 +78,50 @@ a {
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.35) 0%,
     rgba(0, 0, 0, 0.6) 100%
   );
   pointer-events: none;
+}
+
+/* Hero fallback: dark base + radial gradient (dark red / black tone) */
+.hero-gradient {
+  background-color: var(--bg-base);
+  background-image: radial-gradient(
+    ellipse 90% 60% at 50% 45%,
+    var(--gradient-hero-center) 0%,
+    var(--gradient-hero-mid) 30%,
+    var(--gradient-hero-end) 60%
+  );
+}
+
+/* Glow particles (bokeh) – use with .hero-particles wrapper */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-particles::before,
+.hero-particles::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.5;
+}
+.hero-particles::before {
+  width: 280px;
+  height: 280px;
+  background: rgba(249, 115, 22, 0.15);
+  top: 18%;
+  left: 12%;
+}
+.hero-particles::after {
+  width: 200px;
+  height: 200px;
+  background: rgba(220, 80, 40, 0.2);
+  top: 35%;
+  right: 15%;
 }

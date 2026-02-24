@@ -49,7 +49,7 @@ export function HeroArc() {
           linewidth={1}
         />
       </line>
-      {/* Core bright line */}
+      {/* Core bright line – orange to orange-red gradient feel via brighter core */}
       <line>
         <bufferGeometry>
           <bufferAttribute
@@ -59,7 +59,7 @@ export function HeroArc() {
             itemSize={3}
           />
         </bufferGeometry>
-        <lineBasicMaterial color="#ff9f43" />
+        <lineBasicMaterial color="#ff8c42" />
       </line>
     </group>
   );

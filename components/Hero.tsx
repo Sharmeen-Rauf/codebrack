@@ -2,15 +2,16 @@
 
 import dynamic from "next/dynamic";
 
-const HeroScene = dynamic(() => import("./HeroScene").then((m) => ({ default: m.HeroScene })), {
-  ssr: false,
-  loading: () => <div className="absolute inset-0 z-[1]" />,
-});
+const HeroScene = dynamic(
+  () => import("./HeroScene").then((m) => ({ default: m.HeroScene })),
+  {
+    ssr: false,
+    loading: () => <div className="absolute inset-0 z-[1]" />,
+  }
+);
 
 type HeroProps = {
-  /** Path to your background video (e.g. /hero-bg.mp4). If not set, a dark gradient is used. */
   videoSrc?: string;
-  /** Optional poster image for video */
   videoPoster?: string;
 };
 
@@ -19,8 +20,11 @@ const HERO_DESCRIPTION =
 
 export function Hero({ videoSrc, videoPoster }: HeroProps) {
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center text-center overflow-hidden bg-black pt-16">
-      {/* Background: video or fallback */}
+    <section
+      className="relative min-h-screen flex flex-col items-center justify-center text-center overflow-hidden pt-16"
+      style={{ background: "var(--bg-base)" }}
+    >
+      {/* Background: video or gradient + particles */}
       <div className="video-backdrop">
         {videoSrc ? (
           <video
@@ -34,30 +38,57 @@ export function Hero({ videoSrc, videoPoster }: HeroProps) {
             <source src={videoSrc} type="video/mp4" />
           </video>
         ) : (
-          <div
-            className="w-full h-full bg-gradient-to-b from-black via-black to-black/95"
-            style={{
-              backgroundImage: "radial-gradient(ellipse 80% 50% at 50% 40%, rgba(249,115,22,0.08) 0%, transparent 50%)",
-            }}
-          />
+          <>
+            <div className="hero-gradient absolute inset-0" />
+            <div className="hero-particles" aria-hidden />
+          </>
         )}
       </div>
 
-      {/* Three.js arc (you can replace with your own arc line) */}
+      {/* Arc (Three.js) */}
       <HeroScene />
 
-      {/* Content */}
+      {/* Content – typography from spec */}
       <div className="relative z-10 px-6 max-w-4xl mx-auto">
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight mb-2">
+        <h1
+          className="font-bold tracking-tight mb-2"
+          style={{
+            color: "var(--text-heading)",
+            fontSize: "clamp(2.5rem, 5vw, 3.75rem)",
+            lineHeight: 1.1,
+            letterSpacing: "-0.02em",
+          }}
+        >
           Bembex Lab
         </h1>
-        <p className="text-xl sm:text-2xl md:text-3xl text-white/95 font-medium mb-1">
+        <p
+          className="font-semibold mb-1"
+          style={{
+            color: "var(--text-sub)",
+            fontSize: "clamp(1.25rem, 2.5vw, 1.875rem)",
+            lineHeight: 1.25,
+          }}
+        >
           Full Service Digital Marketing
         </p>
-        <p className="text-xl sm:text-2xl md:text-3xl text-white/95 font-medium mb-6">
+        <p
+          className="font-semibold mb-6"
+          style={{
+            color: "var(--text-sub)",
+            fontSize: "clamp(1.25rem, 2.5vw, 1.875rem)",
+            lineHeight: 1.25,
+          }}
+        >
           Company in USA
         </p>
-        <p className="text-sm sm:text-base text-white/80 max-w-2xl mx-auto leading-relaxed">
+        <p
+          className="max-w-2xl mx-auto"
+          style={{
+            color: "var(--text-body)",
+            fontSize: "clamp(0.9375rem, 1.5vw, 1rem)",
+            lineHeight: 1.6,
+          }}
+        >
           {HERO_DESCRIPTION}
         </p>
       </div>

@@ -24,10 +24,17 @@
   --gradient-hero-mid: rgba(249, 115, 22, 0.06);
   --gradient-hero-end: transparent;
 
+  /* Nav/button outline gradient (glowing reddish-orange) */
+  --outline-gradient: linear-gradient(135deg, #ff6b35 0%, #ff4500 50%, #ff5733 100%);
+  --outline-glow: 0 0 12px 2px rgba(255, 69, 0, 0.6), 0 0 24px rgba(255, 87, 51, 0.35);
+  --outline-glow-strong: 0 0 16px 2px rgba(255, 69, 0, 0.7), 0 0 32px rgba(255, 87, 51, 0.4);
+  --accent-outline: #ff4500;
+  --accent-outline-alt: #ff5733;
+
   /* Button */
   --btn-hover-bg: rgba(249, 115, 22, 0.12);
-  --btn-glow: 0 0 20px rgba(249, 115, 22, 0.4);
-  --btn-glow-hover: 0 0 28px rgba(249, 115, 22, 0.5);
+  --btn-glow: 0 0 20px rgba(255, 69, 0, 0.4);
+  --btn-glow-hover: 0 0 28px rgba(255, 69, 0, 0.5);
   --transition-btn: color 0.2s ease, background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease;
 
   /* Typography */
@@ -35,6 +42,23 @@
   --text-sub: rgba(255, 255, 255, 0.96);
   --text-body: rgba(255, 255, 255, 0.82);
   --text-nav: rgba(255, 255, 255, 0.88);
+}
+
+/* Pill with glowing gradient outline (nav menu + Book a call) */
+.nav-pill-outline {
+  position: relative;
+  border-radius: 9999px;
+  padding: 2px;
+  background: var(--outline-gradient);
+  box-shadow: var(--outline-glow);
+}
+.nav-pill-outline-inner {
+  border-radius: 9999px;
+  background: var(--bg-nav);
+  padding: 0.5rem 1.25rem;
+}
+.nav-pill-outline:hover {
+  box-shadow: var(--outline-glow-strong);
 }
 
 * {

@@ -19,12 +19,12 @@ export default function Navbar() {
       style={{ background: "var(--bg-nav)" }}
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
+        {/* Logo – BEMBEX white, LAB white with thin orange-red underline */}
         <Link href="/" className="flex items-center gap-2 shrink-0">
-          <span className="relative flex h-9 w-9 items-center justify-center rounded border-2 border-brand">
+          <span className="relative flex h-9 w-9 items-center justify-center rounded border-2 border-[var(--accent-outline)]">
             <span className="text-white font-bold text-lg leading-none">B</span>
             <span
-              className="absolute left-0.5 top-0 bottom-0 w-px bg-brand/60"
+              className="absolute left-0.5 top-0 bottom-0 w-px bg-[var(--accent-outline)] opacity-80"
               aria-hidden
             />
           </span>
@@ -32,64 +32,46 @@ export default function Navbar() {
             <span className="font-bold text-white text-lg tracking-tight">
               BEMBEX
             </span>
-            <span className="text-brand text-xs font-medium -mt-0.5">LAB</span>
+            <span className="text-white text-xs font-medium -mt-0.5 relative inline-block w-fit border-b border-[var(--accent-outline)]">
+              LAB
+            </span>
           </span>
         </Link>
 
-        {/* Nav links – 32px spacing, active = orange underline + glow */}
-        <div className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`
-                text-sm font-medium transition-colors relative
-                ${item.active ? "text-white" : "text-[var(--text-nav)] hover:text-white"}
-              `}
-              style={
-                item.active
-                  ? {
-                      textShadow: "0 0 20px rgba(249,115,22,0.25)",
-                    }
-                  : undefined
-              }
-            >
-              {item.label}
-              {item.active && (
-                <span
-                  className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-brand shadow-underline-glow"
-                  style={{
-                    height: "2px",
-                    boxShadow: "0 0 14px rgba(249,115,22,0.55)",
-                  }}
-                  aria-hidden
-                />
-              )}
-            </Link>
-          ))}
+        {/* Nav links – inside pill with glowing gradient outline */}
+        <div className="hidden md:flex items-center">
+          <div className="nav-pill-outline">
+            <div className="nav-pill-outline-inner flex items-center gap-8">
+              {NAV_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`
+                    text-sm font-medium transition-colors relative
+                    ${item.active ? "text-[var(--accent-outline)]" : "text-white hover:text-white/90"}
+                  `}
+                >
+                  {item.label}
+                  {item.active && (
+                    <span
+                      className="absolute -bottom-0.5 left-0 right-0 h-[2px] rounded-full bg-[var(--accent-outline)]"
+                      style={{
+                        boxShadow: "0 0 8px var(--accent-outline)",
+                      }}
+                      aria-hidden
+                    />
+                  )}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Book a call – pill, orange border, glow, hover transition */}
-        <Link
-          href="/book"
-          className="shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-brand text-white text-sm font-medium transition-[color,background-color,box-shadow,border-color] duration-200 hover:duration-[250ms]"
-          style={{
-            background: "var(--bg-btn)",
-            boxShadow: "var(--btn-glow)",
-            transition: "var(--transition-btn)",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = "var(--btn-hover-bg)";
-            e.currentTarget.style.boxShadow = "var(--btn-glow-hover)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = "var(--bg-btn)";
-            e.currentTarget.style.boxShadow = "var(--btn-glow)";
-          }}
-        >
-          Book a call
-          <span className="text-white" aria-hidden>
-            →
+        {/* Book a call – same glowing gradient outline pill */}
+        <Link href="/book" className="nav-pill-outline shrink-0 group">
+          <span className="nav-pill-outline-inner flex items-center gap-2 px-5 py-2.5 text-white text-sm font-medium transition-[background-color] duration-200 group-hover:bg-[var(--btn-hover-bg)]">
+            Book a call
+            <span aria-hidden>→</span>
           </span>
         </Link>
       </div>

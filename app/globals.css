@@ -34,6 +34,12 @@
   --accent-outline: #ff4500;
   --accent-outline-alt: #ff5733;
 
+  /* Glass menu/button: only bottom gradient accent (no full border) */
+  --nav-glass-bg: rgba(18, 18, 18, 0.38);
+  --nav-glass-bg-hover: rgba(18, 18, 18, 0.5);
+  --nav-bottom-gradient: linear-gradient(90deg, #ff6b35 0%, #ff4500 50%, #ff5733 100%);
+  --nav-bottom-glow: 0 0 10px rgba(255, 69, 0, 0.55), 0 0 18px rgba(255, 87, 51, 0.35);
+
   /* Button */
   --btn-hover-bg: rgba(249, 115, 22, 0.12);
   --btn-glow: 0 0 20px rgba(255, 69, 0, 0.4);
@@ -57,25 +63,41 @@
   border-bottom: 1px solid var(--glass-bottom);
 }
 
-/* Pill with glowing gradient outline (nav menu + Book a call) */
-.nav-pill-outline {
+/* Glassy pill with ONLY bottom gradient accent (menu + button) */
+.nav-glass-bottom {
   position: relative;
   border-radius: 9999px;
-  padding: 2px;
-  background: var(--outline-gradient);
-  box-shadow: var(--outline-glow);
+  background: var(--nav-glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.35),
+    0 0 22px rgba(255, 69, 0, 0.12);
 }
-.nav-pill-outline-inner {
+.nav-glass-bottom::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 2px;
   border-radius: 9999px;
-  background: var(--bg-pill-translucent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  padding: 0.5rem 1.25rem;
-  /* Internal edge: top light highlight, bottom slight dark for depth */
-  box-shadow: inset 0 1px 0 0 var(--glass-top), inset 0 -1px 0 0 var(--glass-bottom);
+  background: var(--nav-bottom-gradient);
+  box-shadow: var(--nav-bottom-glow);
 }
-.nav-pill-outline:hover {
-  box-shadow: var(--outline-glow-strong);
+.nav-glass-bottom:hover {
+  background: var(--nav-glass-bg-hover);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.38),
+    0 0 26px rgba(255, 69, 0, 0.16);
+}
+.nav-glass-bottom--menu::after {
+  left: 18px;
+  right: 18px;
+}
+.nav-glass-bottom--btn::after {
+  left: 12px;
+  right: 12px;
 }
 
 * {

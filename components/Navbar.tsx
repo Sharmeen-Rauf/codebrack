@@ -38,10 +38,9 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Nav links – inside pill with glowing gradient outline */}
+        {/* Nav links – glassy, ONLY bottom gradient accent (no full border) */}
         <div className="hidden md:flex items-center">
-          <div className="nav-pill-outline">
-            <div className="nav-pill-outline-inner flex items-center gap-8">
+          <div className="nav-glass-bottom nav-glass-bottom--menu px-8 py-2.5 pb-3 flex items-center gap-8">
               {NAV_LINKS.map((item) => (
                 <Link
                   key={item.href}
@@ -63,16 +62,16 @@ export default function Navbar() {
                   )}
                 </Link>
               ))}
-            </div>
           </div>
         </div>
 
-        {/* Book a call – same glowing gradient outline pill */}
-        <Link href="/book" className="nav-pill-outline shrink-0 group">
-          <span className="nav-pill-outline-inner flex items-center gap-2 px-5 py-2.5 text-white/90 text-sm font-medium transition-[background-color] duration-200 group-hover:bg-[var(--btn-hover-bg)] group-hover:text-white">
+        {/* Book a call – glassy, ONLY bottom gradient accent (no full border) */}
+        <Link
+          href="/book"
+          className="nav-glass-bottom nav-glass-bottom--btn shrink-0 px-6 py-2.5 pb-3 text-white/90 text-sm font-medium hover:text-white transition-colors flex items-center gap-2"
+        >
             Book a call
             <span aria-hidden>→</span>
-          </span>
         </Link>
       </div>
     </nav>
